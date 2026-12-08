@@ -18,3 +18,5 @@ BODS tarayıcıda en fazla 3 koşu; takas >15 GB ise kes. Takılınca not et, so
 - 01:00 analyzer dalı `gtfszip-wasm-measurement` (CLI dalı tabanlı) açıldı; Cargo.toml yolu ../gtfszip. Baseline dist (main 7e9088e98): ~/GTFS/gtfszip-wasm-bench/baseline/dist.
 - 01:25 gtfszip wasm probe (tools/wasm-probe) BODS: blob modu wasm bellek 2,75 MiB, 26,4 sn, 10 girdi CRC doğru; bytes modu wasm 4,31 GB (Vec→Arc ikinci kopya probe artefaktı), takas +6 GB. Loglar results/wasm-probe-bods-*.log.
 - 01:30 analyzer pipeline: ZipInput (Bytes|Source) gtfszip/mod.rs + k1_parse.rs yapıldı; SIRADA k2 imzaları + wasm validate_blob.
+- 01:55 analyzer `297570749`: ZipInput tüm K1/K2'ye yayıldı; wasm `list_zip_files_blob` + `prepare_blob_with_today` (FileReaderSync Blob kaynağı); UI `?gtfszip-blob=1` bayrağı (yalnız wasm64-serial). Küçük feed'de main / blob / dal-bytes JSON BİREBİR aynı.
+- 01:58 BODS tarayıcı koşuları başladı: ~/GTFS/gtfszip-wasm-bench/bods-{base,blob}.log (olcum2.mjs). Sıradaki: analyzer test+clippy, CLI korpus paritesi, gtfszip tam tur + fuzz.
