@@ -9,7 +9,7 @@ BODS tarayıcıda en fazla 3 koşu; takas >15 GB ise kes. Takılınca not et, so
 ## Adımlar
 1. [ ] Baseline: analyzer worker yapısı + main BODS tarayıcı ölçümü (tepe wasm bellek, süre)
 2. [x] gtfszip WASM hedefi + Blob (FileReaderSync) kaynağı + bağımsız tarayıcı deneyi
-3. [ ] Analyzer entegrasyonu: validate_blob giriş noktası, validate(Vec<u8>) aynen kalır
+3. [x] Analyzer entegrasyonu: validate_blob giriş noktası, validate(Vec<u8>) aynen kalır
 4. [ ] Doğrulama: gtfszip tam tur (test, clippy, korpus 829, wasm testleri, fuzz 30 dk/hedef), analyzer test+clippy+CLI korpus parite
 5. [ ] Ölçümler (BODS yeni yol 1 kez; orta feed ABAB 3'er) + results/wasm-gece-raporu.md + PLAN.md 7W
 
@@ -20,3 +20,7 @@ BODS tarayıcıda en fazla 3 koşu; takas >15 GB ise kes. Takılınca not et, so
 - 01:30 analyzer pipeline: ZipInput (Bytes|Source) gtfszip/mod.rs + k1_parse.rs yapıldı; SIRADA k2 imzaları + wasm validate_blob.
 - 01:55 analyzer `297570749`: ZipInput tüm K1/K2'ye yayıldı; wasm `list_zip_files_blob` + `prepare_blob_with_today` (FileReaderSync Blob kaynağı); UI `?gtfszip-blob=1` bayrağı (yalnız wasm64-serial). Küçük feed'de main / blob / dal-bytes JSON BİREBİR aynı.
 - 01:58 BODS tarayıcı koşuları başladı: ~/GTFS/gtfszip-wasm-bench/bods-{base,blob}.log (olcum2.mjs). Sıradaki: analyzer test+clippy, CLI korpus paritesi, gtfszip tam tur + fuzz.
+- 02:30 BODS tarayıcı (tek koşu her biri): main 387,8 sn, tepe wasm 12,99 GB (K2 sonrası 11,53); blob 363,1 sn, tepe wasm 13,14 GB (K2 sonrası 9,37, K6 10,87, tepe K7/sonuçta). JSON 287 MB BAYT BAYT AYNI. Loglar ~/GTFS/gtfszip-wasm-bench/bods-*.log.
+- 02:40 analyzer cargo test --workspace 1529 geçti/0 kaldı; clippy -D warnings (native + wasm32) temiz. Source-vs-Bytes birim testi eklendi; hata metni farkı bulundu ve düzeltildi (`bd...` commit).
+- 02:45 gtfszip tam tur: test/clippy/wasm32/wasm64 temiz; compare_corpus 831/0 fark; verify_corpus 10.320 girdi 0 fark; policy 829/0 fark (results/w7-*.jsonl, git dışı).
+- 02:50 BAŞLADI: CLI korpus paritesi (cli-parity.sh, engine_commit alanı çıkarılarak) + 4 fuzz hedefi 30'ar dk paralel. fuzz/corpus'a yazılan yeni girdileri commit'leme.
