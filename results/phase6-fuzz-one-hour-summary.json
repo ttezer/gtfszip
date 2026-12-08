@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08",
+  "cargo_fuzz_version": "0.13.2",
+  "toolchain": "nightly",
+  "duration_seconds_per_target": 3601,
+  "libfuzzer_flags": [
+    "-rss_limit_mb=512",
+    "-malloc_limit_mb=256",
+    "-max_len=65536",
+    "-timeout=10",
+    "-max_total_time=3600"
+  ],
+  "asan_options": "quarantine_size_mb=64:thread_local_quarantine_size_kb=256",
+  "mutations_written_to_repository": false,
+  "crash_artifacts": 0,
+  "targets": {
+    "central_directory": {
+      "result": "passed",
+      "runs": 922503351,
+      "final_coverage_counters": 453,
+      "final_features": 861,
+      "observed_rss_mb": 194,
+      "crashes": 0,
+      "timeouts": 0
+    },
+    "raw_deflate": {
+      "result": "passed",
+      "runs": 23218713,
+      "final_coverage_counters": 453,
+      "final_features": 2469,
+      "observed_rss_mb": 212,
+      "crashes": 0,
+      "timeouts": 0
+    },
+    "open_entry_finish": {
+      "result": "passed",
+      "runs": 73120259,
+      "final_coverage_counters": 1170,
+      "final_features": 3883,
+      "observed_rss_mb": 214,
+      "crashes": 0,
+      "timeouts": 0
+    },
+    "gtfs_archive": {
+      "result": "passed",
+      "runs": 107874752,
+      "final_coverage_counters": 1628,
+      "final_features": 5739,
+      "observed_rss_mb": 215,
+      "crashes": 0,
+      "timeouts": 0
+    }
+  },
+  "notes": "The seed corpora and libFuzzer mutations were under /tmp/gtfszip-fuzz-seeds, outside the repository. All four targets reached DONE after 3601 seconds."
+}
