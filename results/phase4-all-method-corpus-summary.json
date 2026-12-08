@@ -1,0 +1,15 @@
+{
+  "archives_checked": 829,
+  "archives_skipped": 2,
+  "central_crc_mismatches": 0,
+  "corpus_directory": "zips",
+  "decoder_mismatches": 0,
+  "deflate_entries_checked": 10193,
+  "entries_checked": 10320,
+  "full_record_sha256": "ed03ab4a591730dee04e586745b14370f9e2548cf83c8758136f952d4e668f4f",
+  "input_chunk_bytes": "1..=8192",
+  "kind": "summary",
+  "output_chunk_bytes": "1..=8192",
+  "record": "phase4-all-method-corpus-verification-final.jsonl",
+  "stored_entries_checked": 127
+}

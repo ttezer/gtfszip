@@ -1,0 +1,9 @@
+{
+  "analyzer_baseline": "main@7e9088e98",
+  "archives_checked": 829,
+  "archives_skipped": 2,
+  "archives_with_differences": 0,
+  "full_record_sha256": "aad0d7d61ab1209b7360b7d13cf75f6f5203a7315d5f93bb93a0e2b0a30f6904",
+  "kind": "summary",
+  "record": "phase5-policy-corpus-comparison-verified.jsonl"
+}

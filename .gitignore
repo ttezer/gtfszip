@@ -1,0 +1,10 @@
+/target/
+/tools/deflate-bench/target/
+/fuzz/target/
+/fuzz/artifacts/
+
+# Full per-entry corpus logs are reproducible and can exceed several megabytes.
+/results/*.jsonl
+!/results/gtfszip-acceptance-diagnostic.jsonl
+!/results/phase4-crc-slice16.jsonl
+!/results/phase4-bods-zip64-entry-verification.jsonl

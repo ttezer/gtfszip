@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-08",
+  "run_count": 1,
+  "feed": {
+    "description": "BODS latest.zip",
+    "path_used_for_measurement": "~/Downloads/latest (4).zip",
+    "archive_bytes": 2155595192
+  },
+  "reader": "target/release/examples/bods_stream",
+  "output_buffer_bytes": 65536,
+  "tables": [
+    {
+      "name": "shapes.txt",
+      "uncompressed_bytes": 6438256692,
+      "rows": 105255043,
+      "crc32": "6af01e05"
+    },
+    {
+      "name": "stop_times.txt",
+      "uncompressed_bytes": 6438256721,
+      "rows": 75636839,
+      "crc32": "40a3bf10"
+    }
+  ],
+  "elapsed_seconds": 20.39,
+  "user_seconds": 19.85,
+  "system_seconds": 0.3,
+  "macos_time_l_maximum_resident_set_size_bytes": 2342912,
+  "macos_time_l_peak_memory_footprint_bytes": 1687960,
+  "host_cpu": "Apple M5",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "scope": "Reader-only baseline; not an analyzer before/after result and not evidence of integration memory savings."
+}

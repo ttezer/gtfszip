@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "cargo_fuzz_version": "0.13.2",
+  "toolchain": "nightly",
+  "duration_seconds_per_target": 60,
+  "libfuzzer_flags": [
+    "-rss_limit_mb=512",
+    "-malloc_limit_mb=256",
+    "-max_len=65536",
+    "-timeout=10",
+    "-max_total_time=60"
+  ],
+  "asan_options": "quarantine_size_mb=64:thread_local_quarantine_size_kb=256",
+  "targets": {
+    "central_directory": {"result": "passed", "crashes": 0, "timeouts": 0},
+    "raw_deflate": {"result": "passed", "crashes": 0, "timeouts": 0},
+    "open_entry_finish": {"result": "passed", "crashes": 0, "timeouts": 0},
+    "gtfs_archive": {"result": "passed", "crashes": 0, "timeouts": 0}
+  },
+  "entry_output_cap_bytes": 262144,
+  "corpus_seed_directories": "fuzz/corpus/<target>",
+  "notes": "Fuzz mutations were written to a temporary corpus outside the repository. No crash artifact was produced. ZIP entry consuming targets skip entries whose declared output exceeds the cap."
+}
