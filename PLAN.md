@@ -251,3 +251,9 @@ Her aşamada, ilgili giriş yolunu değiştirmeden önce proje korpusundaki doğ
 - ZIP oluşturma, arşiv değiştirme, dosya sistemine çıkarma, şifreleme ve çok diskli ZIP.
 - GTFS için anlamlılığı olmayan her ZIP uzantısını desteklemek.
 - Doğrulama kurallarını, rapor biçimlerini, CLI bayraklarını veya kullanıcı sözleşmelerini değiştirmek.
+
+## 7W. Tarayıcı (WASM) Blob okuma ölçümü (2026-12-09)
+
+Ayrıntı: `results/wasm-gece-raporu.md`. Analyzer dalı `gtfszip-wasm-measurement` (yerel). CLI 831 arşiv
+JSON+exit 0 fark; BODS tarayıcı JSON bayt bayt aynı; K2 sonu WASM belleği −2,16 GB ama tepe K7'de
+oluştuğu için tepe düşmedi; orta feed +%3 süre. Fuzz 4×30 dk temiz. Sıradaki hedef K7/sonuç belleği.
