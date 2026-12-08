@@ -8,3 +8,6 @@
 !/results/gtfszip-acceptance-diagnostic.jsonl
 !/results/phase4-crc-slice16.jsonl
 !/results/phase4-bods-zip64-entry-verification.jsonl
+/tools/wasm-probe/target/
+/tools/wasm-probe/web/pkg32/
+/tools/wasm-probe/web/pkg64/

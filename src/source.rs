@@ -48,6 +48,7 @@ impl RandomAccessSource for MemorySource {
 
 #[derive(Debug)]
 pub struct FileSource {
+    #[cfg_attr(not(any(unix, windows)), allow(dead_code))]
     file: File,
     len: u64,
 }

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>gtfszip wasm probe</title>
+<input type="file" id="file-input">
+<script type="module">
+const params = new URLSearchParams(location.search);
+document.getElementById('file-input').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  const worker = new Worker('./worker.js?' + params.toString(), { type: 'module' });
+  worker.onerror = (e) => console.log('PROBE ' + JSON.stringify({ ok: false, error: 'worker error: ' + e.message }));
+  worker.onmessage = (m) => {
+    console.log('PROBE ' + JSON.stringify(m.data));
+    if (m.data.stage === 'ready') worker.postMessage(file);
+  };
+});
+</script>
