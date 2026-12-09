@@ -1,5 +1,10 @@
 # gtfszip
 
+> **Archived (2026-12-09).** gtfszip now lives in the GTFS Analyzer workspace as
+> [`crates/gtfszip`](https://github.com/ttezer/gtfs-analyzer/tree/main/crates/gtfszip) and is
+> released as the `gtfszip` crate. Changes go there. This repository keeps the design plan
+> (`PLAN.md`), the measurement results (`results/`) and the history up to the move.
+
 GTFS odaklı ZIP okuyucusu ve yerel DEFLATE çözücüsü için bağımsız Rust projesi. Bu depo `gtfs-analyzer` deposundan ayrıdır. Güncel tasarım, aşamalar ve kabul ölçütleri [PLAN.md](PLAN.md) içindedir.
 
 ## Başlangıç ilkeleri
