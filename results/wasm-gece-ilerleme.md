@@ -7,7 +7,7 @@ gtfszip dalı `wasm-browser`. `benchmark/version_regression/` ve .codex worktree
 BODS tarayıcıda en fazla 3 koşu; takas >15 GB ise kes. Takılınca not et, sonraki adıma geç.
 
 ## Adımlar
-1. [ ] Baseline: analyzer worker yapısı + main BODS tarayıcı ölçümü (tepe wasm bellek, süre)
+1. [x] Baseline: analyzer worker yapısı + main BODS tarayıcı ölçümü (tepe wasm bellek, süre)
 2. [x] gtfszip WASM hedefi + Blob (FileReaderSync) kaynağı + bağımsız tarayıcı deneyi
 3. [x] Analyzer entegrasyonu: validate_blob giriş noktası, validate(Vec<u8>) aynen kalır
 4. [x] Doğrulama: gtfszip tam tur (test, clippy, korpus 829, wasm testleri, fuzz 30 dk/hedef), analyzer test+clippy+CLI korpus parite
@@ -25,3 +25,4 @@ BODS tarayıcıda en fazla 3 koşu; takas >15 GB ise kes. Takılınca not et, so
 - 02:45 gtfszip tam tur: test/clippy/wasm32/wasm64 temiz; compare_corpus 831/0 fark; verify_corpus 10.320 girdi 0 fark; policy 829/0 fark (results/w7-*.jsonl, git dışı).
 - 02:50 BAŞLADI: CLI korpus paritesi (cli-parity.sh, engine_commit alanı çıkarılarak) + 4 fuzz hedefi 30'ar dk paralel. fuzz/corpus'a yazılan yeni girdileri commit'leme.
 - 02:00 (gerçek saat) TÜM ADIMLAR BİTTİ. Rapor: results/wasm-gece-raporu.md. Önceki satırlardaki saatler tahminiydi.
+- 04:15 (zamanlanmış devam görevi) 1. adımın kutusu işaretlenmemiş kalmıştı; baseline ölçümü 02:30 satırında ve raporda var (main BODS 387,8 sn, tepe wasm 12,99 GB). Yalnız kutu işaretlendi, yeni iş yapılmadı. Analyzer ağacı main'de doğrulandı.
